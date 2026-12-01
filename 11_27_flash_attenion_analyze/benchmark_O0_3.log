@@ -1,0 +1,56 @@
+
+====================================================
+Flash Attention Optimization Benchmark
+====================================================
+Head Dimension: 64
+Warmup Runs: 10
+Benchmark Runs: 100
+
+Compared Implementations:
+1. Baseline Attention
+2. Naive Fused Attention
+3. Original Tiled Flash Attention
+4. Warp-Optimized Tiled Flash Attention
+5. Multi-Query Optimized Flash Attention
+
+Running seq_len = 128...
+Running seq_len = 256...
+Running seq_len = 512...
+Running seq_len = 1024...
+Running seq_len = 2048...
+
+Performance Results
+SeqLen    Baseline      Naive         Tiled         WarpOpt         MultiQuery      
+------------------------------------------------------------------------------------
+128       0.021975      0.039424      0.045753      0.036475        0.067400        
+256       0.047503      0.077322      0.090245      0.070359        0.133171        
+512       0.099809      0.179968      0.244532      0.160287        0.245740        
+1024      0.298322      0.604252      0.674243      0.424489        0.451953        
+2048      0.957450      1.886997      2.191473      1.370634        1.074258        
+
+Speedup Results
+SeqLen    Naive/Base      Tiled/Base      WarpOpt/Base      MultiQ/Base       Opt_vs_Tiled      Multi_vs_Warp     
+------------------------------------------------------------------------------------------------------------------
+128       0.5574          0.4803          0.6025            0.3260            1.2544            0.5412            
+256       0.6144          0.5264          0.6752            0.3567            1.2826            0.5283            
+512       0.5546          0.4082          0.6227            0.4062            1.5256            0.6523            
+1024      0.4937          0.4425          0.7028            0.6601            1.5884            0.9392            
+2048      0.5074          0.4369          0.6985            0.8913            1.5989            1.2759            
+
+Intermediate Memory / Traffic
+SeqLen    TempMemory(MB)        MinTraffic(MB)          CurrentLogical(MB)        
+----------------------------------------------------------------------------------
+128       0.1250                0.2500                  0.3750                    
+256       0.5000                1.0000                  1.5000                    
+512       2.0000                4.0000                  6.0000                    
+1024      8.0000                16.0000                 24.0000                   
+2048      32.0000               64.0000                 96.0000                   
+
+Notes:
+Baseline ratios = BaselineTime / ImplementationTime.
+A baseline ratio > 1.0 means the implementation is faster than baseline.
+Opt_vs_Tiled = OriginalTiledTime / WarpOptimizedTime.
+Multi_vs_Warp = WarpOptimizedTime / MultiQueryTime.
+Multi_vs_Warp > 1.0 means query tiling and K/V reuse improved performance.
+TempMemory refers to baseline scores[N,N] + weights[N,N].
+Actual DRAM traffic may differ because of GPU caching.

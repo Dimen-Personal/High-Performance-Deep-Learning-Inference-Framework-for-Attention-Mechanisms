@@ -1,0 +1,44 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z23attention_scores_kernrlPKfS0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z23attention_scores_kernrlPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 12.792 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z24attention_softmax_kernelPKfPfi' for 'sm_70'
+ptxas info    : Function properties for _Z24attention_softmax_kernelPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 10.569 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13matmul_kernelPKfS0_Pfiii' for 'sm_70'
+ptxas info    : Function properties for _Z13matmul_kernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 8.007 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_naive_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_naive_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 27.393 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_tiled_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_tiled_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 16 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 29.474 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 528 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 36.335 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 60.976 ms
