@@ -1,0 +1,32 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+11_27_flash_attenion_analyze/baseline_breakdown.cu:32:36: warning: backslash and newline separated by space
+   32 |                                    \
+      |                                     
+11_27_flash_attenion_analyze/baseline_breakdown.cu:32:36: warning: backslash and newline separated by space
+   32 |                                    \
+      |                                     
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z23attention_scores_kernrlPKfS0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z23attention_scores_kernrlPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 17.273 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z24attention_softmax_kernelPKfPfi' for 'sm_70'
+ptxas info    : Function properties for _Z24attention_softmax_kernelPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 10.130 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13matmul_kernelPKfS0_Pfiii' for 'sm_70'
+ptxas info    : Function properties for _Z13matmul_kernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 8.182 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 67.878 ms
