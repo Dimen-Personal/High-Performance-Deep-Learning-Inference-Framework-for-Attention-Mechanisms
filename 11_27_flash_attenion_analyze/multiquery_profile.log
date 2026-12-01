@@ -1,0 +1,323 @@
+========================================
+MultiQuery Internal Stage Profiling
+========================================
+Head Dimension: 64
+Warmup Runs: 10
+Benchmark Runs: 100
+
+========================================
+Sequence Length: 128
+========================================
+
+===== Kernel Latency =====
+Original Kernel: 0.068117 ms
+Profiled Kernel: 0.067738 ms
+Profiling Overhead: -0.556687%
+
+===== Correctness =====
+MAE: 0.00000000e+00
+Max Error: 0.00000000e+00
+Result: PASS
+Profile Workload Validation: PASS
+
+===== Warp Stage Breakdown =====
+
+Stage               SumCycles           Avg/Warp            Ratio(%)            
+--------------------------------------------------------------------------------
+Load Q              102560              801.25              1.84                
+Q Barrier           5438                42.48               0.10                
+Load KV             1400940             10944.84            25.12               
+KV Barrier          19076               149.03              0.34                
+QK                  3202423             25018.93            57.42               
+Softmax             161628              1262.72             2.90                
+PV                  460406              3596.92             8.26                
+Online Update       5440                42.50               0.10                
+Tile Barrier        106039              828.43              1.90                
+Output              43410               339.14              0.78                
+Residual            69864.00            545.81              1.25                
+
+===== Aggregate Results =====
+Active Warps: 128
+Total Warp Cycles: 5577224
+Recorded Stage Cycles: 5507360
+Average Warp Cycles: 43572.06
+Maximum Warp Cycles: 81054
+Total Warp-Tile Iterations: 320
+Total Valid Query-Key Pairs: 8256
+
+===== Average Cycles per Warp-Tile =====
+
+Stage               Cycles/Tile         
+----------------------------------------
+Load KV             4377.94             
+KV Barrier          59.61               
+QK                  10007.57            
+Softmax             505.09              
+PV                  1438.77             
+Online Update       17.00               
+Tile Barrier        331.37              
+
+===== Cycles per Valid Query-Key Pair =====
+QK: 387.89
+PV: 55.77
+
+===== Grouped Stage Ratios =====
+Load Regions: 26.96%
+Barrier Regions: 2.34%
+QK + PV Regions: 65.67%
+
+CSV saved: 11_27_flash_attenion_analyze/multiquery_profile_128.csv
+
+========================================
+Sequence Length: 512
+========================================
+
+===== Kernel Latency =====
+Original Kernel: 0.271974 ms
+Profiled Kernel: 0.268319 ms
+Profiling Overhead: -1.344113%
+
+===== Correctness =====
+MAE: 0.00000000e+00
+Max Error: 0.00000000e+00
+Result: PASS
+Profile Workload Validation: PASS
+
+===== Warp Stage Breakdown =====
+
+Stage               SumCycles           Avg/Warp            Ratio(%)            
+--------------------------------------------------------------------------------
+Load Q              427935              835.81              0.50                
+Q Barrier           32921               64.30               0.04                
+Load KV             22711912            44359.20            26.36               
+KV Barrier          300711              587.33              0.35                
+QK                  51716430            101008.65           60.02               
+Softmax             2278953             4451.08             2.64                
+PV                  6791131             13263.93            7.88                
+Online Update       83528               163.14              0.10                
+Tile Barrier        785344              1533.88             0.91                
+Output              174419              340.66              0.20                
+Residual            862018.00           1683.63             1.00                
+
+===== Aggregate Results =====
+Active Warps: 512
+Total Warp Cycles: 86165302
+Recorded Stage Cycles: 85303284
+Average Warp Cycles: 168291.61
+Maximum Warp Cycles: 332468
+Total Warp-Tile Iterations: 4352
+Total Valid Query-Key Pairs: 131328
+
+===== Average Cycles per Warp-Tile =====
+
+Stage               Cycles/Tile         
+----------------------------------------
+Load KV             5218.73             
+KV Barrier          69.10               
+QK                  11883.37            
+Softmax             523.66              
+PV                  1560.46             
+Online Update       19.19               
+Tile Barrier        180.46              
+
+===== Cycles per Valid Query-Key Pair =====
+QK: 393.80
+PV: 51.71
+
+===== Grouped Stage Ratios =====
+Load Regions: 26.86%
+Barrier Regions: 1.30%
+QK + PV Regions: 67.90%
+
+CSV saved: 11_27_flash_attenion_analyze/multiquery_profile_512.csv
+
+========================================
+Sequence Length: 2048
+========================================
+
+===== Kernel Latency =====
+Original Kernel: 1.282570 ms
+Profiled Kernel: 1.195633 ms
+Profiling Overhead: -6.778394%
+
+===== Correctness =====
+MAE: 0.00000000e+00
+Max Error: 0.00000000e+00
+Result: PASS
+Profile Workload Validation: PASS
+
+===== Warp Stage Breakdown =====
+
+Stage               SumCycles           Avg/Warp            Ratio(%)            
+--------------------------------------------------------------------------------
+Load Q              1878188             917.08              0.13                
+Q Barrier           184213              89.95               0.01                
+Load KV             352227185           171985.93           23.69               
+KV Barrier          7167886             3499.94             0.48                
+QK                  930336923           454266.08           62.58               
+Softmax             40750215            19897.57            2.74                
+PV                  122947666           60033.04            8.27                
+Online Update       1429392             697.95              0.10                
+Tile Barrier        13222173            6456.14             0.89                
+Output              759257              370.73              0.05                
+Residual            15653301.00         7643.21             1.05                
+
+===== Aggregate Results =====
+Active Warps: 2048
+Total Warp Cycles: 1486556399
+Recorded Stage Cycles: 1470903098
+Average Warp Cycles: 725857.62
+Maximum Warp Cycles: 1382997
+Total Warp-Tile Iterations: 66560
+Total Valid Query-Key Pairs: 2098176
+
+===== Average Cycles per Warp-Tile =====
+
+Stage               Cycles/Tile         
+----------------------------------------
+Load KV             5291.87             
+KV Barrier          107.69              
+QK                  13977.42            
+Softmax             612.23              
+PV                  1847.17             
+Online Update       21.48               
+Tile Barrier        198.65              
+
+===== Cycles per Valid Query-Key Pair =====
+QK: 443.40
+PV: 58.60
+
+===== Grouped Stage Ratios =====
+Load Regions: 23.82%
+Barrier Regions: 1.38%
+QK + PV Regions: 70.85%
+
+CSV saved: 11_27_flash_attenion_analyze/multiquery_profile_2048.csv
+
+========================================
+Sequence Length: 4096
+========================================
+
+===== Kernel Latency =====
+Original Kernel: 3.388027 ms
+Profiled Kernel: 3.335926 ms
+Profiling Overhead: -1.537795%
+
+===== Correctness =====
+MAE: 0.00000000e+00
+Max Error: 0.00000000e+00
+Result: PASS
+Profile Workload Validation: PASS
+
+===== Warp Stage Breakdown =====
+
+Stage               SumCycles           Avg/Warp            Ratio(%)            
+--------------------------------------------------------------------------------
+Load Q              3701555             903.70              0.06                
+Q Barrier           349500              85.33               0.01                
+Load KV             1482173482          361858.76           24.26               
+KV Barrier          29012323            7083.09             0.47                
+QK                  3822006732          933107.11           62.56               
+Softmax             163290449           39865.83            2.67                
+PV                  491422907           119976.30           8.04                
+Online Update       5682806             1387.40             0.09                
+Tile Barrier        49682176            12129.44            0.81                
+Output              1572138             383.82              0.03                
+Residual            59968873.00         14640.84            0.98                
+
+===== Aggregate Results =====
+Active Warps: 4096
+Total Warp Cycles: 6108862941
+Recorded Stage Cycles: 6048894068
+Average Warp Cycles: 1491421.62
+Maximum Warp Cycles: 2791350
+Total Warp-Tile Iterations: 264192
+Total Valid Query-Key Pairs: 8390656
+
+===== Average Cycles per Warp-Tile =====
+
+Stage               Cycles/Tile         
+----------------------------------------
+Load KV             5610.21             
+KV Barrier          109.82              
+QK                  14466.78            
+Softmax             618.07              
+PV                  1860.10             
+Online Update       21.51               
+Tile Barrier        188.05              
+
+===== Cycles per Valid Query-Key Pair =====
+QK: 455.51
+PV: 58.57
+
+===== Grouped Stage Ratios =====
+Load Regions: 24.32%
+Barrier Regions: 1.29%
+QK + PV Regions: 70.61%
+
+CSV saved: 11_27_flash_attenion_analyze/multiquery_profile_4096.csv
+
+========================================
+Sequence Length: 8192
+========================================
+
+===== Kernel Latency =====
+Original Kernel: 11.661599 ms
+Profiled Kernel: 11.703788 ms
+Profiling Overhead: 0.361774%
+
+===== Correctness =====
+MAE: 0.00000000e+00
+Max Error: 0.00000000e+00
+Result: PASS
+Profile Workload Validation: PASS
+
+===== Warp Stage Breakdown =====
+
+Stage               SumCycles           Avg/Warp            Ratio(%)            
+--------------------------------------------------------------------------------
+Load Q              11630646            1419.76             0.05                
+Q Barrier           846718              103.36              0.00                
+Load KV             6120241940          747099.85           24.61               
+KV Barrier          123141661           15031.94            0.50                
+QK                  15514055727         1893805.63          62.38               
+Softmax             658853874           80426.50            2.65                
+PV                  1980791614          241795.85           7.96                
+Online Update       22877729            2792.69             0.09                
+Tile Barrier        197178681           24069.66            0.79                
+Output              3196217             390.16              0.01                
+Residual            239341842.00        29216.53            0.96                
+
+===== Aggregate Results =====
+Active Warps: 8192
+Total Warp Cycles: 24872156649
+Recorded Stage Cycles: 24632814807
+Average Warp Cycles: 3036151.93
+Maximum Warp Cycles: 5662397
+Total Warp-Tile Iterations: 1052672
+Total Valid Query-Key Pairs: 33558528
+
+===== Average Cycles per Warp-Tile =====
+
+Stage               Cycles/Tile         
+----------------------------------------
+Load KV             5814.01             
+KV Barrier          116.98              
+QK                  14737.79            
+Softmax             625.89              
+PV                  1881.68             
+Online Update       21.73               
+Tile Barrier        187.31              
+
+===== Cycles per Valid Query-Key Pair =====
+QK: 462.30
+PV: 59.02
+
+===== Grouped Stage Ratios =====
+Load Regions: 24.65%
+Barrier Regions: 1.29%
+QK + PV Regions: 70.34%
+
+CSV saved: 11_27_flash_attenion_analyze/multiquery_profile_8192.csv
+
+ALL PROFILE EXPERIMENTS PASSED.

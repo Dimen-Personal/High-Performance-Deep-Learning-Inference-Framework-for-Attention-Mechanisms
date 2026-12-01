@@ -1,1 +1,14 @@
-zsh: command not found: nvcc
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z41flash_attention_multiquery_profile_kernelPKfS0_S0_PfiiP11WarpProfile' for 'sm_70'
+ptxas info    : Function properties for _Z41flash_attention_multiquery_profile_kernelPKfS0_S0_PfiiP11WarpProfile
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 84.238 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 62.082 ms
