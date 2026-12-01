@@ -1,54 +1,171 @@
-[  0%] Building CXX object CMakeFiles/graph_test.dir/tests/cpp/test_graph.cpp.o
-[  0%] Building CXX object CMakeFiles/gemm_benchmark.dir/benchmark/benchmark_gemm.cpp.o
-[  0%] Building CXX object CMakeFiles/gemm_test.dir/tests/cpp/test_gemm.cpp.o
-[  1%] Building CXX object CMakeFiles/ops_test.dir/tests/cpp/test_ops.cpp.o
-[  1%] Building CXX object CMakeFiles/gemm_test.dir/src/utils/matrix.cpp.o
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/tests/cpp/test_ops.cpp: In function ‘void test_attention_softmax()’:
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/tests/cpp/test_ops.cpp:311:20: error: ‘INFINITY’ was not declared in this scope
-  311 |         41.0122f, -INFINITY, -INFINITY,
-      |                    ^~~~~~~~
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/tests/cpp/test_ops.cpp:314:5: error: could not convert ‘{4.10121994e+1f, <expression error>, <expression error>, 3.23760009e+0f, 2.9138e+0f, <expression error>, 1.46300006e+0f, 2.76300013e-1f, 1.08959997e+0f}’ from ‘<brace-enclosed initializer list>’ to ‘std::vector<float>’
-  314 |     };
-      |     ^
-      |     |
-      |     <brace-enclosed initializer list>
-[  1%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/naive_gemm.cpp.o
-gmake[2]: *** [CMakeFiles/ops_test.dir/build.make:76: CMakeFiles/ops_test.dir/tests/cpp/test_ops.cpp.o] Error 1
-gmake[1]: *** [CMakeFiles/Makefile2:223: CMakeFiles/ops_test.dir/all] Error 2
-gmake[1]: *** Waiting for unfinished jobs....
-[  2%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/reordered_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/unrolled_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/blocked_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/blocked2_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/graph_test.dir/src/tensor/tensor.cpp.o
-[  2%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/naive_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/gemm_benchmark.dir/src/gemm/simd_gemm.cpp.o
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/src/gemm/simd_gemm.cpp:2:10: fatal error: arm_neon.h: No such file or directory
-    2 | #include <arm_neon.h>
-      |          ^~~~~~~~~~~~
-compilation terminated.
-gmake[2]: *** [CMakeFiles/gemm_benchmark.dir/build.make:160: CMakeFiles/gemm_benchmark.dir/src/gemm/simd_gemm.cpp.o] Error 1
-gmake[1]: *** [CMakeFiles/Makefile2:197: CMakeFiles/gemm_benchmark.dir/all] Error 2
-[  2%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/reordered_gemm.cpp.o
-[  2%] Building CXX object CMakeFiles/graph_test.dir/src/graph/graph.cpp.o
-[  3%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/unrolled_gemm.cpp.o
-[  3%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/blocked_gemm.cpp.o
-[  3%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/blocked2_gemm.cpp.o
-[  4%] Building CXX object CMakeFiles/graph_test.dir/src/graph/node.cpp.o
-[  4%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/simd_gemm.cpp.o
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/src/gemm/simd_gemm.cpp:2:10: fatal error: arm_neon.h: No such file or directory
-    2 | #include <arm_neon.h>
-      |          ^~~~~~~~~~~~
-compilation terminated.
-gmake[2]: *** [CMakeFiles/gemm_test.dir/build.make:174: CMakeFiles/gemm_test.dir/src/gemm/simd_gemm.cpp.o] Error 1
-gmake[2]: *** Waiting for unfinished jobs....
-[  4%] Building CXX object CMakeFiles/gemm_test.dir/src/gemm/simd_blocked_gemm.cpp.o
-/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/src/gemm/simd_blocked_gemm.cpp:2:10: fatal error: arm_neon.h: No such file or directory
-    2 | #include <arm_neon.h>
-      |          ^~~~~~~~~~~~
-compilation terminated.
-gmake[2]: *** [CMakeFiles/gemm_test.dir/build.make:188: CMakeFiles/gemm_test.dir/src/gemm/simd_blocked_gemm.cpp.o] Error 1
-gmake[1]: *** [CMakeFiles/Makefile2:171: CMakeFiles/gemm_test.dir/all] Error 2
-[  4%] Linking CXX executable graph_test
-[  4%] Built target graph_test
-gmake: *** [Makefile:91: all] Error 2
+[  0%] Building CUDA object CMakeFiles/flash_attention_correctness_test.dir/tests/cuda/test_flash_attention_correctness.cu.o
+[  0%] Building CUDA object CMakeFiles/flash_attention_correctness_test.dir/src/cuda/ops/attention_scores.cu.o
+[100%] Building CUDA object CMakeFiles/flash_attention_correctness_test.dir/src/cuda/ops/attention_softmax.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[100%] Building CUDA object CMakeFiles/flash_attention_correctness_test.dir/src/cuda/ops/matmul.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13matmul_kernelPKfS0_Pfiii' for 'sm_70'
+ptxas info    : Function properties for _Z13matmul_kernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 130.414 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z24attention_softmax_kernelPKfPfi' for 'sm_70'
+ptxas info    : Function properties for _Z24attention_softmax_kernelPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 130.337 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z23attention_scores_kernrlPKfS0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z23attention_scores_kernrlPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 130.289 ms
+[100%] Building CUDA object CMakeFiles/flash_attention_correctness_test.dir/src/cuda/ops/flash_attention.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_naive_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_naive_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 24.265 ms
+[100%] Linking CUDA executable flash_attention_correctness_test
+[100%] Built target flash_attention_correctness_test
+[ 50%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/tests/cuda/test_flash_attention_tiled_correctness.cu.o
+[ 50%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/attention_scores.cu.o
+[ 50%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/attention_softmax.cu.o
+[ 50%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/matmul.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z23attention_scores_kernrlPKfS0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z23attention_scores_kernrlPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 11.731 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13matmul_kernelPKfS0_Pfiii' for 'sm_70'
+ptxas info    : Function properties for _Z13matmul_kernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 7.815 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z24attention_softmax_kernelPKfPfi' for 'sm_70'
+ptxas info    : Function properties for _Z24attention_softmax_kernelPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 11.143 ms
+[ 50%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/flash_attention_tiled.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[100%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/flash_attention_tiled_warp_optimized.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[100%] Building CUDA object CMakeFiles/flash_attention_tiled_correctness_test.dir/src/cuda/ops/flash_attention_multiquery_optimized.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_tiled_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_tiled_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 16 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 43.483 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 528 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 35.256 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 63.162 ms
+[100%] Linking CUDA executable flash_attention_tiled_correctness_test
+[100%] Built target flash_attention_tiled_correctness_test
+[  0%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/benchmark/cuda/benchmark_flash_attention.cu.o
+[  0%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/attention_softmax.cu.o
+[ 50%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/attention_scores.cu.o
+[ 50%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/matmul.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13matmul_kernelPKfS0_Pfiii' for 'sm_70'
+ptxas info    : Function properties for _Z13matmul_kernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 8.440 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z24attention_softmax_kernelPKfPfi' for 'sm_70'
+ptxas info    : Function properties for _Z24attention_softmax_kernelPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 10.507 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z23attention_scores_kernrlPKfS0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z23attention_scores_kernrlPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 12.544 ms
+[ 50%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/flash_attention.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[100%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/flash_attention_tiled.cu.o
+[100%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/flash_attention_tiled_warp_optimized.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_naive_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_naive_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 25.062 ms
+[100%] Building CUDA object CMakeFiles/flash_attention_benchmark.dir/src/cuda/ops/flash_attention_multiquery_optimized.cu.o
+nvcc warning : incompatible redefinition for option 'optimize', the last value of this option was used
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z38flash_attention_tiled_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 528 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 37.269 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z28flash_attention_tiled_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z28flash_attention_tiled_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 16 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compile time = 30.056 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii' for 'sm_70'
+ptxas info    : Function properties for _Z43flash_attention_multiquery_optimized_kernelPKfS0_S0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 64.469 ms
+[100%] Linking CUDA executable flash_attention_benchmark
+[100%] Built target flash_attention_benchmark
