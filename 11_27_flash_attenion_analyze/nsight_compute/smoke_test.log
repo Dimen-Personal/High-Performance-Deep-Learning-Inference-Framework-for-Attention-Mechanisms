@@ -1,0 +1,31 @@
+========================================
+Baseline Attention Breakdown Benchmark
+========================================
+Head Dimension: 64
+Warmup Runs: 10
+Benchmark Runs: 100
+
+Running seq_len = 128...
+==PROF== Connected to process 4320 (/root/High-Performance-Deep-Learning-Inference-Framework-for-Attention-Mechanisms/11_27_flash_attenion_analyze/baseline_breakdown)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+
+===== Latency Results (ms) =====
+
+SeqLen    QK            Softmax       PV            StageSum      Baseline      MultiQuery    Speedup     
+----------------------------------------------------------------------------------------------------------
+128       0.028334      0.029358      0.027054      0.084746      0.092201      0.260372      0.354111    
+
+===== Baseline Stage Breakdown (%) =====
+
+SeqLen    QK            Softmax       PV            MatMul Total  Pipeline Delta  
+----------------------------------------------------------------------------------
+128       33.43         34.64         31.92         65.36         8.80            
+
+===== Correctness Results =====
+
+SeqLen    MAE               MaxError          Result      RandomMAE         RandomMax         Random      
+----------------------------------------------------------------------------------------------------------
+128       6.485208e-09      5.215406e-08      PASS        1.223092e-08      8.940697e-08      PASS        
+
+ALL CORRECTNESS TESTS PASSED.
+==PROF== Disconnected from process 4320
