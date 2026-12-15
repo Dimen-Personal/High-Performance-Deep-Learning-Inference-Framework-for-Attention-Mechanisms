@@ -363,7 +363,7 @@ int main(){
         << '\n';
 
 
-    if(prop.majot < 7){                 // prop consisted by two parts, major and minor, responding to the version.
+    if(prop.major < 7){                 // prop consisted by two parts, major and minor, responding to the version.
 
         std::cerr
             << "This GPU does not support "
