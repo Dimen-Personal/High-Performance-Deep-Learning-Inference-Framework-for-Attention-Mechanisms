@@ -358,6 +358,305 @@ void cpu_matmul(
 
 
 
+// Correctness Verification
+// ============================================================
+// Correctness Verification
+// ============================================================
+
+bool verify_results(
+    const std::vector<float>& reference,
+    const std::vector<float>& result,
+    const std::string& name
+)
+{
+    constexpr double ATOL = 1e-4;
+    constexpr double RTOL = 1e-4;
+
+    double total_error = 0.0;
+    double max_error = 0.0;
+
+    std::size_t mismatch_count = 0;
+
+
+    for(std::size_t i = 0;
+        i < reference.size();
+        i++)
+    {
+        double expected = reference[i];
+        double actual = result[i];
+
+
+        if(!std::isfinite(expected) ||
+           !std::isfinite(actual))
+        {
+            mismatch_count++;
+            continue;
+        }
+
+
+        double error =
+            std::abs(expected - actual);
+
+
+        total_error += error;
+
+        max_error =
+            std::max(max_error, error);
+
+
+        double tolerance =
+            ATOL + RTOL * std::abs(expected);
+
+
+        if(error > tolerance)
+            mismatch_count++;
+    }
+
+
+    std::cout
+        << "\n===== " << name << " =====\n"
+        << std::scientific
+        << std::setprecision(8)
+
+        << "MAE: "
+        << total_error / reference.size()
+        << '\n'
+
+        << "Maximum Error: "
+        << max_error
+        << '\n'
+
+        << "Mismatch Count: "
+        << mismatch_count
+        << '\n'
+
+        << "Result: "
+        << (mismatch_count == 0
+            ? "PASS" : "FAIL")
+        << '\n';
+
+
+    return mismatch_count == 0;
+}
+
+
+
+
+
+
+// ============================================================
+// CUDA Event Benchmark
+// ============================================================
+
+template<typename LaunchFunction>
+float benchmark_kernel(
+    LaunchFunction launch
+)
+{
+    for(int i = 0; i < WARMUP_RUNS; i++)
+        launch();
+
+
+    CUDA_CHECK(cudaGetLastError());
+
+    CUDA_CHECK(cudaDeviceSynchronize());
+
+
+    cudaEvent_t start;
+    cudaEvent_t stop;
+
+    CUDA_CHECK(cudaEventCreate(&start));
+    CUDA_CHECK(cudaEventCreate(&stop));
+
+
+    CUDA_CHECK(cudaEventRecord(start));
+
+
+    for(int i = 0; i < BENCHMARK_RUNS; i++)
+        launch();
+
+
+    CUDA_CHECK(cudaEventRecord(stop));
+
+    CUDA_CHECK(cudaGetLastError());
+
+    CUDA_CHECK(cudaEventSynchronize(stop));
+
+
+    float elapsed_ms = 0.0f;
+
+    CUDA_CHECK(
+        cudaEventElapsedTime(
+            &elapsed_ms,
+            start,
+            stop
+        )
+    );
+
+
+    CUDA_CHECK(cudaEventDestroy(start));
+    CUDA_CHECK(cudaEventDestroy(stop));
+
+
+    return elapsed_ms / BENCHMARK_RUNS;
+}
+
+
+// ============================================================
+// Print Matrix Corner
+// ============================================================
+
+void print_matrix_corner(
+    const std::vector<float>& C,
+    int N,
+    const std::string& name
+)
+{
+    std::cout
+        << "\n===== "
+        << name
+        << " (Top-Left 4 x 4) =====\n"
+
+        << std::fixed
+        << std::setprecision(6);
+
+
+    for(int row = 0; row < 4; row++)
+    {
+        for(int col = 0; col < 4; col++)
+        {
+            std::cout
+                << std::setw(13)
+                << C[row * N + col];
+        }
+
+        std::cout << '\n';
+    }
+}
+
+
+
+
+
+
+// Main
+int main(int argc, char** argv){
+    int M = 64;
+    int N = 64;
+    int K = 64;
+
+
+    // Matrix Dimensions
+    if(argc == 2)
+        M = N = K = std::stoi(argv[1]);
+    else if(argc == 4){
+        M = std::stoi(argv[1]);    // string to int
+        N = std::stoi(argv[2]);
+        K = std::stoi(argv[3]);
+    }
+    else if(argc != 1){
+        std::cerr
+            << "Usage: "
+            << argv[0]
+            << " [size] or [M N K]\n";
+
+        return EXIT_FAILURE;
+
+    }
+
+
+    if(M <= 0 || N <= 0 || K <= 0 ||
+       M > 4096 || N > 4096 || K > 4096 ||
+       M % WMMA_M != 0 ||
+       N % WMMA_N != 0 ||
+       K % WMMA_K != 0)
+    {
+        std::cerr
+            << "M, N and K must be positive "
+            << "multiples of 16, at most 4096.\n";
+
+        return EXIT_FAILURE;
+    }
+
+
+
+
+
+    // --------------------------------------------------------
+    // 2. GPU Information
+    // --------------------------------------------------------
+
+    int device = 0;
+
+    CUDA_CHECK(cudaGetDevice(&device));
+
+    cudaDeviceProp prop{};
+
+    CUDA_CHECK(
+        cudaGetDeviceProperties(
+            &prop, device
+        )
+    );
+
+
+    if(prop.major < 7)
+    {
+        std::cerr
+            << "WMMA is not supported.\n";
+
+        return EXIT_FAILURE;
+    }
+
+
+    const int grid_x =
+        (N + BLOCK_TILE_N - 1)
+        / BLOCK_TILE_N;
+
+    const int grid_y =
+        (M + BLOCK_TILE_M - 1)
+        / BLOCK_TILE_M;
+
+
+    std::cout
+        << "========================================\n"
+        << "Tiled Tensor Core GEMM\n"
+        << "========================================\n"
+
+        << "GPU: " << prop.name << '\n'
+
+        << "M: " << M << '\n'
+        << "N: " << N << '\n'
+        << "K: " << K << '\n'
+
+        << "WMMA Tile: 16 x 16 x 16\n"
+        << "Block Tile: 32 x 32\n"
+
+        << "Warps per Block: "
+        << WARPS_PER_BLOCK << '\n'
+
+        << "Threads per Block: "
+        << BLOCK_SIZE << '\n'
+
+        << "Grid: "
+        << grid_x << " x " << grid_y << '\n'
+
+        << "Total CTAs: "
+        << grid_x * grid_y << '\n'
+
+        << "K Iterations per Active Warp: "
+        << K / WMMA_K << '\n';
+
+
+
+
+
+
+
+    
+    
+}
+
+
 
 
 
