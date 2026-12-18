@@ -650,7 +650,219 @@ int main(int argc, char** argv){
 
 
 
+    
+    
+    // Host Buffers
+    const std::size_t size_A = static_cast<std::size_t>(M) * K;
+    const std::size_t size_B = static_cast<std::size_t>(K) * N;
+    const std::sizt_t size_C = static_cast<std::size_t>(M) * N;
 
+    std::vector<half> h_A(size_A);
+    std::vector<half> h_B(size_B);
+
+    std::vector<float> h_tensor(size_C);
+    std::vector<float> h_cuda(size_C);
+
+    initialize_inputs(h_A, h_B);
+
+
+
+
+
+
+
+
+
+    // Device Buffers
+    half* d_A = nullptr;
+    half* d_B = nullptr;
+
+    float* d_tensor = nullptr;
+    float* d_cuda = nullptr;
+
+    CUDA_CHECK(cudaMalloc(&d_A, size_A * sizeof(half)));
+    CUDA_CHECK(cudaMalloc(&d_B, size_B * sizeof(half)));
+    CUDA_CHECK(cudaMalloc(&d_tensor, size_C * sizeof(float)));
+    CUDA_CHECK(cudaMalloc(&d_cudam size_C * sizeof(float)));
+
+
+
+
+
+
+
+    // Host to Device
+    CUDA_CHECK(cudaMemcpy(d_A, h_A.data(), size_A * sizeof(half), cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemcpy(d_B, h_B.data(), size_B * sizeof(half), cudaMemcpyHostToDevice));
+
+
+
+
+
+
+
+    // Launch Functions
+    auto launch_tensor = [&](){
+        cuda_wmma_tiled(d_A, d_B, d_tensor, M, N, K);
+    };
+
+    auto launch_cuda = [&](){
+        cuda_core_matmul(d_A, d_B, d_cuda, M, N, K);
+    };
+
+
+
+
+
+
+    // Benchmark
+    float cuda_ms = benchmark_kernel(launch_cuda);
+    float tensor_ms = benchmark_kernel(launch_tensor);
+
+    const double flops = 2.0 * M * N * K;
+
+    const double cuda_gflops = flops / (cuda_ms * 1e6);
+
+    const double tensor_gflops =mflops / (tensor_ms * 1e6);
+
+
+    std::cout
+        << "\n===== Performance =====\n"
+        << std::fixed
+        << std::setprecision(6)
+
+        << "CUDA Core: "
+        << cuda_ms << " ms\n"
+
+        << "Tensor Core: "
+        << tensor_ms << " ms\n"
+
+        << "Speedup: "
+        << cuda_ms / tensor_ms << " x\n"
+
+        << "CUDA Core GFLOPS: "
+        << cuda_gflops << '\n'
+
+        << "Tensor Core GFLOPS: "
+        << tensor_gflops << '\n';
+
+
+
+
+
+
+
+    // --------------------------------------------------------
+    // 8. Device to Host
+    // --------------------------------------------------------
+
+    CUDA_CHECK(
+        cudaMemcpy(
+            h_tensor.data(),
+            d_tensor,
+            size_C * sizeof(float),
+            cudaMemcpyDeviceToHost
+        )
+    );
+
+    CUDA_CHECK(
+        cudaMemcpy(
+            h_cuda.data(),
+            d_cuda,
+            size_C * sizeof(float),
+            cudaMemcpyDeviceToHost
+        )
+    );
+
+
+
+
+
+
+
+
+
+
+
+
+    // --------------------------------------------------------
+    // 9. Correctness Verification
+    // --------------------------------------------------------
+
+    bool passed =
+        verify_results(
+            h_cuda,
+            h_tensor,
+            "Tensor Core vs CUDA Core"
+        );
+
+
+    // CPU reference for small matrices.
+    // Avoid expensive CPU GEMM for large benchmarks.
+
+    if(M <= 128 && N <= 128 && K <= 128)
+    {
+        std::vector<float> h_cpu(size_C);
+
+        cpu_matmul(
+            h_A, h_B, h_cpu,
+            M, N, K
+        );
+
+
+        print_matrix_corner(
+            h_cpu, N,
+            "CPU Reference"
+        );
+
+        print_matrix_corner(
+            h_tensor, N,
+            "Tensor Core Output"
+        );
+
+
+        bool cuda_passed =
+            verify_results(
+                h_cpu,
+                h_cuda,
+                "CUDA Core vs CPU"
+            );
+
+
+        bool tensor_passed =
+            verify_results(
+                h_cpu,
+                h_tensor,
+                "Tensor Core vs CPU"
+            );
+
+
+        passed =
+            passed
+            && cuda_passed
+            && tensor_passed;
+    }
+
+
+    // --------------------------------------------------------
+    // 10. Free Device Memory
+    // --------------------------------------------------------
+
+    CUDA_CHECK(cudaFree(d_A));
+    CUDA_CHECK(cudaFree(d_B));
+    CUDA_CHECK(cudaFree(d_tensor));
+    CUDA_CHECK(cudaFree(d_cuda));
+
+
+    std::cout
+        << "\nFinal Result: "
+        << (passed ? "PASS" : "FAIL")
+        << '\n';
+
+
+    return passed
+        ? EXIT_SUCCESS
+        : EXIT_FAILURE;
 
     
     
