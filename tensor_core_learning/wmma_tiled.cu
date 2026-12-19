@@ -128,7 +128,7 @@ void wmma_tiled_kernel(
 
 
 
-    // k-Dimension Tiling
+    // k-Dimension Tiling  config: based on different problem size to have a better kkernel.
     for(int k = 0; k < K; k += WMMA_K){
         
         // 这个是当前拿出来的相乘的两条的A和B中现在用来计算的四分之一块
