@@ -1,0 +1,222 @@
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 64
+N: 64
+K: 64
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 2 x 2
+Total CTAs: 4
+K Iterations per Active Warp: 4
+
+===== Performance =====
+CUDA Core: 0.006195 ms
+Tensor Core: 0.004536 ms
+Speedup: 1.365689 x
+CUDA Core GFLOPS: 84.628097
+Tensor Core GFLOPS: 115.575621
+
+===== Tensor Core vs CUDA Core =====
+MAE: 1.12228008e-07
+Maximum Error: 5.96046448e-07
+Mismatch Count: 0
+Result: PASS
+
+===== CPU Reference (Top-Left 4 x 4) =====
+    -0.149280    -1.170088     0.849341    -1.689992
+     0.550525    -1.259629     0.729644     0.629595
+    -0.109446     0.520710    -0.750110     1.589090
+    -2.129741     0.940578    -0.359629     1.189688
+
+===== Tensor Core Output (Top-Left 4 x 4) =====
+    -0.149280    -1.170088     0.849341    -1.689993
+     0.550525    -1.259629     0.729644     0.629595
+    -0.109446     0.520710    -0.750110     1.589090
+    -2.129741     0.940578    -0.359629     1.189688
+
+===== CUDA Core vs CPU =====
+MAE: 0.00000000e+00
+Maximum Error: 0.00000000e+00
+Mismatch Count: 0
+Result: PASS
+
+===== Tensor Core vs CPU =====
+MAE: 1.12228008e-07
+Maximum Error: 5.96046448e-07
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 128
+N: 128
+K: 128
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 4 x 4
+Total CTAs: 16
+K Iterations per Active Warp: 8
+
+===== Performance =====
+CUDA Core: 0.010189 ms
+Tensor Core: 0.006574 ms
+Speedup: 1.549844 x
+CUDA Core GFLOPS: 411.658280
+Tensor Core GFLOPS: 638.006244
+
+===== Tensor Core vs CUDA Core =====
+MAE: 3.66118002e-07
+Maximum Error: 1.43051147e-06
+Mismatch Count: 0
+Result: PASS
+
+===== CPU Reference (Top-Left 4 x 4) =====
+    -2.039297    -1.069319    -0.099243    -1.219233
+     0.898657    -1.289749    -1.959019    -1.489028
+    -0.070296     3.078337     2.808311     0.449878
+    -0.699341    -0.879277     0.269746     2.558298
+
+===== Tensor Core Output (Top-Left 4 x 4) =====
+    -2.039297    -1.069318    -0.099243    -1.219234
+     0.898658    -1.289749    -1.959019    -1.489028
+    -0.070295     3.078338     2.808311     0.449878
+    -0.699341    -0.879277     0.269746     2.558299
+
+===== CUDA Core vs CPU =====
+MAE: 0.00000000e+00
+Maximum Error: 0.00000000e+00
+Mismatch Count: 0
+Result: PASS
+
+===== Tensor Core vs CPU =====
+MAE: 3.66118002e-07
+Maximum Error: 1.43051147e-06
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 256
+N: 256
+K: 256
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 8 x 8
+Total CTAs: 64
+K Iterations per Active Warp: 16
+
+===== Performance =====
+CUDA Core: 0.029307 ms
+Tensor Core: 0.011100 ms
+Speedup: 2.640297 x
+CUDA Core GFLOPS: 1144.933641
+Tensor Core GFLOPS: 3022.965236
+
+===== Tensor Core vs CUDA Core =====
+MAE: 8.43090220e-07
+Maximum Error: 2.62260437e-06
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 512
+N: 512
+K: 512
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 16 x 16
+Total CTAs: 256
+K Iterations per Active Warp: 32
+
+===== Performance =====
+CUDA Core: 0.178473 ms
+Tensor Core: 0.044524 ms
+Speedup: 4.008481 x
+CUDA Core GFLOPS: 1504.068008
+Tensor Core GFLOPS: 6029.027653
+
+===== Tensor Core vs CUDA Core =====
+MAE: 3.10150290e-06
+Maximum Error: 9.05990601e-06
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 1024
+N: 1024
+K: 1024
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 32 x 32
+Total CTAs: 1024
+K Iterations per Active Warp: 64
+
+===== Performance =====
+CUDA Core: 1.271808 ms
+Tensor Core: 0.260588 ms
+Speedup: 4.880539 x
+CUDA Core GFLOPS: 1688.528618
+Tensor Core GFLOPS: 8240.930732
+
+===== Tensor Core vs CUDA Core =====
+MAE: 1.93647747e-06
+Maximum Error: 5.84125519e-06
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
+========================================
+Tiled Tensor Core GEMM
+========================================
+GPU: Tesla V100S-PCIE-32GB
+M: 2048
+N: 2048
+K: 2048
+WMMA Tile: 16 x 16 x 16
+Block Tile: 32 x 32
+Warps per Block: 4
+Threads per Block: 128
+Grid: 64 x 64
+Total CTAs: 4096
+K Iterations per Active Warp: 128
+
+===== Performance =====
+CUDA Core: 8.902564 ms
+Tensor Core: 1.882204 ms
+Speedup: 4.729861 x
+CUDA Core GFLOPS: 1929.766423
+Tensor Core GFLOPS: 9127.526871
+
+===== Tensor Core vs CUDA Core =====
+MAE: 2.94295562e-06
+Maximum Error: 8.34465027e-06
+Mismatch Count: 0
+Result: PASS
+
+Final Result: PASS
