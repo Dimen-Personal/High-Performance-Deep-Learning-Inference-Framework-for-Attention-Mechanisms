@@ -27,13 +27,13 @@ constexpr int WMMA_K = 16;
 constexpr int WARPS_M = 2;
 constexpr int WARPS_N = 2;
 
-constexpr int WARPS_PER_CTA = WARPS_M * WARPS_N;
+constexpr int WARPS_PER_BLOCK = WARPS_M * WARPS_N;
 
-constexpr int CTA_SIZE = WARP_SIZE * WARPS_PER_CTA;
+constexpr int BLOCK_SIZE = WARP_SIZE * WARPS_PER_BLOCK;
 
 // 每个CTA包含四个2*2的warp, M代表行数，N代表列数
-constexpr int CTA_TILE_M = WARPS_M * WMMA_M;
-constexpr int CTA_TILE_N = WARPS_N * WMMA_N;
+constexpr int BLOCK_TILE_M = WARPS_M * WMMA_M;
+constexpr int BLOCK_TILE_N = WARPS_N * WMMA_N;
 
 
 constexpr int WARMUP_RUNS = 10;
@@ -82,8 +82,8 @@ void wmma_tiled_kernel(
 
 
     // output tile position (这里算的是第几行数据)   这个是在C上的输出的tile的行和列的位置
-    const int tile_row = blockIdx.y * CTA_TILE_M + warp_m * WMMA_M;
-    const int tile_col = blockIdx.x * CTA_TILE_N + warp_n * WMMA_N;
+    const int tile_row = blockIdx.y * BLOCK_TILE_M + warp_m * WMMA_M;
+    const int tile_col = blockIdx.x * BLOCK_TILE_N + warp_n * WMMA_N;
 
 
     if(tile_row >= M || tile_col >= N)
@@ -230,7 +230,7 @@ void cuda_wmma_tiled(
     int M,
     int N,
     int K,
-    cudaStream_t steam = 0
+    cudaStream_t stream = 0
 ){
     dim3 block(BLOCK_SIZE);
 
@@ -655,7 +655,7 @@ int main(int argc, char** argv){
     // Host Buffers
     const std::size_t size_A = static_cast<std::size_t>(M) * K;
     const std::size_t size_B = static_cast<std::size_t>(K) * N;
-    const std::sizt_t size_C = static_cast<std::size_t>(M) * N;
+    const std::size_t size_C = static_cast<std::size_t>(M) * N;
 
     std::vector<half> h_A(size_A);
     std::vector<half> h_B(size_B);
@@ -683,7 +683,7 @@ int main(int argc, char** argv){
     CUDA_CHECK(cudaMalloc(&d_A, size_A * sizeof(half)));
     CUDA_CHECK(cudaMalloc(&d_B, size_B * sizeof(half)));
     CUDA_CHECK(cudaMalloc(&d_tensor, size_C * sizeof(float)));
-    CUDA_CHECK(cudaMalloc(&d_cudam size_C * sizeof(float)));
+    CUDA_CHECK(cudaMalloc(&d_cuda, size_C * sizeof(float)));
 
 
 
@@ -723,7 +723,7 @@ int main(int argc, char** argv){
 
     const double cuda_gflops = flops / (cuda_ms * 1e6);
 
-    const double tensor_gflops =mflops / (tensor_ms * 1e6);
+    const double tensor_gflops = flops / (tensor_ms * 1e6);
 
 
     std::cout
