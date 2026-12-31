@@ -83,6 +83,10 @@ __global__ void wmma_global_kernel(
 
 
 __global__ void wmma_shared_kernel(const half* A, const half* B, float* C, int M, int N, int K){
+
+    __shared__ __align__(32) half As[BM][BK];
+    __shared__ __align__(32) half Bs[BK][BN];
+
     
 }
 
